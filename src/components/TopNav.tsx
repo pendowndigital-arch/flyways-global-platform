@@ -53,8 +53,14 @@ export function TopNav() {
       <div className="max-w-7xl mx-auto px-4">
         <div className="flex items-center justify-between h-16 md:h-20">
           <Link to="/" className="flex-shrink-0 transition-opacity duration-200 hover:opacity-80">
-            <img src="/logo-master.svg" alt="Flyways Global" className="hidden md:block h-16 w-auto" />
-            <img src="/logo-nav.svg" alt="Flyways Global" className="md:hidden h-8 w-auto" />
+            <img src="/logo-master.svg" alt="Flyways Global" className="hidden lg:block h-16 w-auto" />
+            {/* Below lg the tagline inside the SVG scales too small to read, so it is set as text. */}
+            <span className="flex flex-col items-start lg:hidden">
+              <img src="/logo-nav.svg" alt="Flyways Global" className="h-8 w-auto" />
+              <span className="pl-2 text-[clamp(7.5px,2.4vw,10px)] font-semibold leading-tight text-slate-500 whitespace-nowrap">
+                REAL DATA. PREMIUM RESEARCH. UNBIASED DECISIONS.
+              </span>
+            </span>
           </Link>
 
           <nav className="hidden md:flex items-center gap-1">
@@ -62,7 +68,7 @@ export function TopNav() {
               <Link
                 key={path}
                 to={path}
-                className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-all duration-200 ${
+                className={`relative px-2 lg:px-4 py-2 rounded-lg text-sm font-medium whitespace-nowrap transition-all duration-200 ${
                   isActive(path)
                     ? 'bg-blue-50 text-blue-700'
                     : 'text-gray-600 hover:text-blue-700 hover:bg-blue-50/60'
@@ -84,7 +90,7 @@ export function TopNav() {
                   className="flex items-center gap-2 px-3 py-2 rounded-lg text-gray-700 hover:bg-gray-100 transition-colors"
                 >
                   {avatar}
-                  <span className="text-sm font-medium">{user?.fullName?.split(' ')[0]}</span>
+                  <span className="text-sm font-medium truncate max-w-[5rem] lg:max-w-none">{user?.fullName?.split(' ')[0]}</span>
                   <ChevronDown size={16} className="text-gray-500" />
                 </button>
                 {userMenuOpen && (
